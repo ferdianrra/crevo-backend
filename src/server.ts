@@ -8,11 +8,19 @@ const app = await buildApp(pool, true)
 app.addHook('onClose', async () => pool.end())
 
 try {
-  await pool.query('SELECT 1 FROM users LIMIT 1')
-  await app.listen({
-    host: process.env.HOST ?? '127.0.0.1',
-    port: Number(process.env.PORT ?? 3000),
-  })
+  if (process.env.VERCEL === '1') {
+    await app.ready()
+  } else {
+    await pool.query('SELECT 1 FROM users LIMIT 1')
+    await app.listen({
+      host: process.env.HOST ?? '127.0.0.1',
+      port: Number(process.env.PORT ?? 3000),
+    })
+
+    for (const signal of ['SIGINT', 'SIGTERM'] as const) {
+      process.once(signal, () => void app.close())
+    }
+  }
 } catch (error) {
   app.log.error(error)
   await app.close()
@@ -22,3 +30,5 @@ try {
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => void app.close())
 }
+
+export default app.server
