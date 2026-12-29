@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { after, before, test } from 'node:test'
 import sharp from 'sharp'
-import { buildApp } from '../src/app.js'
+import { buildApp } from '../src/buildApp.js'
 import { createDatabase } from '../src/db/database.js'
 import { migrate } from '../src/db/migrate.js'
 

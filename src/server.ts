@@ -1,4 +1,4 @@
-import { buildApp } from './app.js'
+import { buildApp } from './buildApp.js'
 import { createDatabase } from './db/database.js'
 
 const url = process.env.DATABASE_URL
