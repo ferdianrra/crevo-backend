@@ -25,9 +25,6 @@ export async function createSession(client: PoolClient, user: User) {
      VALUES ($1, $2, now() + interval '30 days') RETURNING expires_at`,
     [user.id, hash],
   )
-  console.dir(result, { depth: null })
-console.log(result.rows)
-console.log(result.rows[0])
   return { user, token, expiresAt: result.rows[0]!.expires_at }
 }
 
