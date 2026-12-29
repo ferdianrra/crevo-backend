@@ -1,0 +1,19 @@
+{
+  "services": {
+    "crevo-api": {
+      "root": ".",
+      "entrypoint": "src/server.ts",
+      "buildCommand": "npm run build && node dist/db/migrate.js"
+    }
+  },
+  "regions": ["sin1"],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "crevo-api"
+      }
+    }
+  ]
+}
