@@ -14,6 +14,7 @@ interface Post {
   caption: string
   tags: string[]
   questions: string[]
+  replyCounts: number[]
   photoIds: string[]
   bookmarked: boolean
 }
@@ -21,6 +22,9 @@ interface Post {
 const selectPost = `
   SELECT p.id, p.author_id AS "authorId", u.name AS "authorName", p.created_at AS "createdAt",
          p.caption, p.tags, p.questions,
+         ARRAY(SELECT (SELECT count(*)::int FROM replies r
+                       WHERE r.post_id = p.id AND r.question_number = n)
+               FROM generate_subscripts(p.questions, 1) AS n ORDER BY n) AS "replyCounts",
          ARRAY(SELECT id FROM photos WHERE post_id = p.id ORDER BY position) AS "photoIds",
          EXISTS(SELECT 1 FROM bookmarks WHERE user_id = $1 AND post_id = p.id) AS bookmarked
   FROM posts p JOIN users u ON u.id = p.author_id

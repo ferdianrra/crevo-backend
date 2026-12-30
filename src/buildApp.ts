@@ -5,6 +5,7 @@ import type { Pool } from 'pg'
 import { ZodError } from 'zod'
 import { authRoutes } from './auth/routes.js'
 import { postRoutes } from './posts/routes.js'
+import { replyRoutes } from './replies/routes.js'
 import { ApiError } from './errors.js'
 
 export async function buildApp(pool: Pool, logger = false) {
@@ -50,5 +51,6 @@ export async function buildApp(pool: Pool, logger = false) {
   })
   await app.register((router) => authRoutes(router, pool), { prefix: '/v1/auth' })
   await app.register((router) => postRoutes(router, pool), { prefix: '/v1' })
+  await app.register((router) => replyRoutes(router, pool), { prefix: '/v1' })
   return app
 }
